@@ -1,0 +1,182 @@
+[
+  {
+    "text": "Document reference: FSS-FIT-MSA-2026-014",
+    "source": "02_Master_Services_Agreement_FSS-FIT-MSA-2026-014.pdf",
+    "title": "MASTER SERVICES AGREEMENT",
+    "headings": [
+      "MASTER SERVICES AGREEMENT"
+    ],
+    "chunk_index": 0
+  },
+  {
+    "text": "Between Funny Socks Seller Ltd. (42 Cotton Lane, Suite 5, 10115 Berlin, Germany) and Funny IT Solutions GmbH (8 Pixelplatz, 60311 Frankfurt am Main, Germany).",
+    "source": "02_Master_Services_Agreement_FSS-FIT-MSA-2026-014.pdf",
+    "title": "MASTER SERVICES AGREEMENT",
+    "headings": [
+      "SYNTHETIC TRAINING DOCUMENT - ALL ENTITIES AND DETAILS ARE FICTIONAL"
+    ],
+    "chunk_index": 1
+  },
+  {
+    "text": "The Customer wishes to procure a configurable digital commerce platform and related technology services. The Supplier agrees to provide those services under this Agreement and the applicable Statements of Work.",
+    "source": "02_Master_Services_Agreement_FSS-FIT-MSA-2026-014.pdf",
+    "title": "MASTER SERVICES AGREEMENT",
+    "headings": [
+      "RECITALS"
+    ],
+    "chunk_index": 2
+  },
+  {
+    "text": "Affiliate means an entity controlling, controlled by, or under common control with a Party. Customer Data means all data submitted to or generated for the Customer through the Services. Deliverable means an item expressly identified as a deliverable in an SOW. Service means the hosted software, support and professional services supplied under this Agreement.",
+    "source": "02_Master_Services_Agreement_FSS-FIT-MSA-2026-014.pdf",
+    "title": "MASTER SERVICES AGREEMENT",
+    "headings": [
+      "1. Definitions and interpretation"
+    ],
+    "chunk_index": 3
+  },
+  {
+    "text": "Each SOW shall specify scope, deliverables, milestones, acceptance criteria, fees, dependencies and assumptions. The initial SOWs are Implementation SOW FSS-FIT-SOW-IMP-2026-003 and Operations SOW FSS-FIT-SOW-OPS-2027-001. No change to scope is binding unless documented through the change control process.",
+    "source": "02_Master_Services_Agreement_FSS-FIT-MSA-2026-014.pdf",
+    "title": "MASTER SERVICES AGREEMENT",
+    "headings": [
+      "2. Services and Statements of Work"
+    ],
+    "chunk_index": 4
+  },
+  {
+    "text": "- Perform Services with reasonable skill and care and in accordance with agreed specifications.\n- Maintain appropriately skilled personnel and replace key personnel only after reasonable consultation.\n- Maintain documented security, business continuity and incident management procedures.\n- Not introduce malicious code and maintain supported versions of third-party components.\n- Provide status reports at the cadence specified in the applicable SOW.",
+    "source": "02_Master_Services_Agreement_FSS-FIT-MSA-2026-014.pdf",
+    "title": "MASTER SERVICES AGREEMENT",
+    "headings": [
+      "3. Supplier obligations"
+    ],
+    "chunk_index": 5
+  },
+  {
+    "text": "The Customer shall provide timely access to systems, product catalogue data, business owners and test users; obtain required third-party licences; review deliverables; and provide decisions within five (5) business days where reasonably possible.",
+    "source": "02_Master_Services_Agreement_FSS-FIT-MSA-2026-014.pdf",
+    "title": "MASTER SERVICES AGREEMENT",
+    "headings": [
+      "4. Customer obligations"
+    ],
+    "chunk_index": 6
+  },
+  {
+    "text": "The Customer shall have ten (10) business days to test each deliverable against the applicable acceptance criteria. Rejection must identify material non-conformities. The Supplier shall remedy accepted rejections within a reasonable period and resubmit. A deliverable is deemed accepted if the Customer uses it in production or does not provide a reasoned rejection within the review period.",
+    "source": "02_Master_Services_Agreement_FSS-FIT-MSA-2026-014.pdf",
+    "title": "MASTER SERVICES AGREEMENT",
+    "headings": [
+      "5. Acceptance"
+    ],
+    "chunk_index": 7
+  },
+  {
+    "text": "Fees are set out in each SOW. Unless stated otherwise, invoices are payable within thirty (30) days. Undisputed overdue amounts accrue interest at 4% per annum above the European Central Bank reference rate. The Supplier may suspend non-critical Services after ten (10) business days' written notice of continued non-payment.",
+    "source": "02_Master_Services_Agreement_FSS-FIT-MSA-2026-014.pdf",
+    "title": "MASTER SERVICES AGREEMENT",
+    "headings": [
+      "6. Fees and payment"
+    ],
+    "chunk_index": 8
+  },
+  {
+    "text": "Each Party retains ownership of its pre-existing materials. Upon full payment, the Customer receives a perpetual, non-exclusive, worldwide licence to use bespoke deliverables for its internal business operations. Supplier platform software and generic tools remain Supplier property. Customer Data remains owned by the Customer.",
+    "source": "02_Master_Services_Agreement_FSS-FIT-MSA-2026-014.pdf",
+    "title": "MASTER SERVICES AGREEMENT",
+    "headings": [
+      "7. Intellectual property"
+    ],
+    "chunk_index": 9
+  },
+  {
+    "text": "A receiving Party shall use Confidential Information only to perform or receive the Services, restrict access to personnel with a need to know, and apply reasonable safeguards. These obligations survive for five (5) years after termination, and indefinitely for trade secrets.",
+    "source": "02_Master_Services_Agreement_FSS-FIT-MSA-2026-014.pdf",
+    "title": "MASTER SERVICES AGREEMENT",
+    "headings": [
+      "8. Confidentiality"
+    ],
+    "chunk_index": 10
+  },
+  {
+    "text": "The Parties shall comply with applicable data protection law. The DPA FSS-FIT-DPA-2026-006 forms part of this Agreement where the Supplier processes personal data on behalf of the Customer. The Supplier shall notify the Customer of a personal data breach without undue delay and, where feasible, within 36 hours after becoming aware.",
+    "source": "02_Master_Services_Agreement_FSS-FIT-MSA-2026-014.pdf",
+    "title": "MASTER SERVICES AGREEMENT",
+    "headings": [
+      "9. Data protection and security"
+    ],
+    "chunk_index": 11
+  },
+  {
+    "text": "Each Party warrants authority to enter this Agreement. The Supplier shall defend third-party claims alleging that the Supplier platform, as supplied and used in accordance with documentation, infringes intellectual property rights, subject to prompt notice and control of defence. The Customer shall defend claims arising from Customer materials supplied in breach of third-party rights.",
+    "source": "02_Master_Services_Agreement_FSS-FIT-MSA-2026-014.pdf",
+    "title": "MASTER SERVICES AGREEMENT",
+    "headings": [
+      "10. Warranties and indemnities"
+    ],
+    "chunk_index": 12
+  },
+  {
+    "text": "Neither Party excludes liability for fraud, wilful misconduct, death or personal injury caused by negligence, or liability that cannot be limited by law. Subject to those exclusions, aggregate liability in any contract year is capped at 100% of fees paid or payable in that year. The cap for confidentiality, data protection and security breaches is 200% of annual fees. Neither Party is liable for indirect or consequential losses.",
+    "source": "02_Master_Services_Agreement_FSS-FIT-MSA-2026-014.pdf",
+    "title": "MASTER SERVICES AGREEMENT",
+    "headings": [
+      "11. Liability"
+    ],
+    "chunk_index": 13
+  },
+  {
+    "text": "This Agreement begins on 1 December 2026 and continues for an initial term of three (3) years, renewing annually unless either Party gives 90 days' notice. Either Party may terminate for material breach not remedied within 30 days, insolvency, or prolonged force majeure exceeding 60 days. The Customer shall pay accrued fees and the Supplier shall provide reasonable exit assistance for up to 60 days at agreed rates.",
+    "source": "02_Master_Services_Agreement_FSS-FIT-MSA-2026-014.pdf",
+    "title": "MASTER SERVICES AGREEMENT",
+    "headings": [
+      "12. Term and termination"
+    ],
+    "chunk_index": 14
+  },
+  {
+    "text": "The Supplier may use approved subcontractors but remains responsible for their acts and omissions. Sub-processors processing personal data are governed by the DPA and its approved list.",
+    "source": "02_Master_Services_Agreement_FSS-FIT-MSA-2026-014.pdf",
+    "title": "MASTER SERVICES AGREEMENT",
+    "headings": [
+      "13. Subcontractors"
+    ],
+    "chunk_index": 15
+  },
+  {
+    "text": "The Supplier shall maintain backups, recovery procedures and an annual continuity test. Target RPO is 24 hours and target RTO is 8 hours for the production commerce service, unless an SOW states a stricter target.",
+    "source": "02_Master_Services_Agreement_FSS-FIT-MSA-2026-014.pdf",
+    "title": "MASTER SERVICES AGREEMENT",
+    "headings": [
+      "14. Business continuity and disaster recovery"
+    ],
+    "chunk_index": 16
+  },
+  {
+    "text": "Either Party may request a change. The Supplier shall provide impact assessment covering scope, price, schedule, risks and dependencies. No change is implemented until authorised representatives approve a written change request.",
+    "source": "02_Master_Services_Agreement_FSS-FIT-MSA-2026-014.pdf",
+    "title": "MASTER SERVICES AGREEMENT",
+    "headings": [
+      "15. Change control"
+    ],
+    "chunk_index": 17
+  },
+  {
+    "text": "Neither Party may assign this Agreement without prior written consent, not to be unreasonably withheld, except to an Affiliate or successor in a merger. Notices shall be sent by courier or email to the addresses in the signature block. This Agreement is governed by German law; courts in Berlin have exclusive jurisdiction.",
+    "source": "02_Master_Services_Agreement_FSS-FIT-MSA-2026-014.pdf",
+    "title": "MASTER SERVICES AGREEMENT",
+    "headings": [
+      "16. General"
+    ],
+    "chunk_index": 18
+  },
+  {
+    "text": "For Funny Socks Seller Ltd.: ____________________, 1 = Date:. For Funny IT Solutions GmbH: ____________________, 1 = \nFor Funny Socks Seller Ltd.: ____________________ Date: __________ For Funny IT Solutions GmbH: ____________________ Date: __________",
+    "source": "02_Master_Services_Agreement_FSS-FIT-MSA-2026-014.pdf",
+    "title": "MASTER SERVICES AGREEMENT",
+    "headings": [
+      "17. Signatures"
+    ],
+    "chunk_index": 19
+  }
+]

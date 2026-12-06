@@ -1,9 +1,11 @@
 import logging
 from pathlib import Path
-from docling.datamodel.document import DoclingDocument
-from docling_core.transforms.chunker.hierarchical_chunker import HierarchicalChunker
+import json
 
-from rag_docs_search.ingestion.readers import read_all, contracts_dir
+from docling.datamodel.document import DoclingDocument
+from docling_core.transforms.chunker.hybrid_chunker import HybridChunker
+
+from rag_docs_search.ingestion.readers import read_all
 
 log = logging.getLogger(__name__)
 
@@ -12,8 +14,6 @@ OVERLAP_TOKENS = 50
 
 
 def _extract_title(doc: DoclingDocument) -> str | None:
-    if doc.description and doc.description.title:
-        return doc.description.title
     for item, _ in doc.iterate_items():
         if type(item).__name__ == "SectionHeaderItem":
             return item.text
@@ -21,7 +21,7 @@ def _extract_title(doc: DoclingDocument) -> str | None:
 
 
 def chunk_document(doc: DoclingDocument, source: str) -> list[dict]:
-    chunker = HierarchicalChunker(max_tokens=MAX_TOKENS, overlap=OVERLAP_TOKENS)
+    chunker = HybridChunker(max_tokens=MAX_TOKENS, overlap=OVERLAP_TOKENS, merge_peers=True)
     title = _extract_title(doc)
     chunks = []
 
@@ -46,14 +46,18 @@ def chunk_all(documents: dict[str, DoclingDocument]) -> list[dict]:
     log.info(f"Total chunks: {len(all_chunks)}")
     return all_chunks
 
+def save_all_chunks(chunks: list[dict], output_dir: str | Path) -> None:
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    grouped = {}
+    for chunk in chunks:
+        source = chunk["source"]
+        grouped.setdefault(source, []).append(chunk)
+    
+    for source, source_chunks in grouped.items():
+        output_file = output_dir / f"{Path(source).stem}_{Path(source).suffix[1:]}_chunks.json"
+        with open(output_file, "w", encoding="utf-8") as f:
+            json.dump(source_chunks, f, ensure_ascii=False, indent=2)
+        log.info(f"Saved {len(source_chunks)} chunks to {output_file}")    
+    
 
-if __name__ == "__main__":
-    logging.basicConfig(level=logging.INFO, format="%(asctime)s  %(message)s", datefmt="%H:%M:%S")
-    documents = read_all(contracts_dir)
-    chunks = chunk_all(documents)
-
-    # preview first 3 chunks
-    for chunk in chunks[:3]:
-        print(f"\n--- {chunk['source']} | chunk {chunk['chunk_index']} ---")
-        print(f"Headings: {chunk['headings']}")
-        print(chunk['text'][:300])

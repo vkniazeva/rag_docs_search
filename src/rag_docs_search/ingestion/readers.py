@@ -7,18 +7,12 @@ from docling.datamodel.document import DoclingDocument
 from docling.datamodel.pipeline_options import PdfPipelineOptions
 from docling.document_converter import PdfFormatOption
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s  %(message)s",
-    datefmt="%H:%M:%S",
-)
+from rag_docs_search.config import CONTRACTS_DIR
+
 log = logging.getLogger(__name__)
 
 for _noisy in ("docling", "docling_core", "docling_ibm_models", "httpx", "huggingface_hub"):
     logging.getLogger(_noisy).setLevel(logging.WARNING)
-
-root_file_dir = Path(__file__).resolve().parent.parent.parent.parent
-contracts_dir = root_file_dir / "docs/contracts"
 
 SUPPORTED_FORMATS = {".pdf", ".docx", ".xlsx"}
 
@@ -39,7 +33,7 @@ def read_document(file_path: str | Path) -> DoclingDocument:
     return result.document
 
 
-def read_all(directory: str | Path = contracts_dir) -> dict[str, DoclingDocument]:
+def read_all(directory: str | Path = CONTRACTS_DIR) -> dict[str, DoclingDocument]:
     directory = Path(directory)
     files = [f for f in directory.rglob("*") if f.is_file() and f.suffix.lower() in SUPPORTED_FORMATS]
     log.info(f"Found {len(files)} files in {directory}")

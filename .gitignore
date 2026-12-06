@@ -1,1 +1,11 @@
 docs/internal/
+docs/data/private/
+
+.venv/
+.env
+.vscode/
+
+__pycache__/
+*.pyc
+*.egg-info/
+*.DS_Store

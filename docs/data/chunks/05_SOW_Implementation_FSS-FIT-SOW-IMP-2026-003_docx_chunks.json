@@ -1,0 +1,109 @@
+[
+  {
+    "text": "**STATEMENT OF WORK 01 — IMPLEMENTATION**\n**Document reference: FSS-FIT-SOW-IMP-2026-003**  \n\nSYNTHETIC TRAINING DOCUMENT — ALL ENTITIES AND DETAILS ARE FICTIONAL\nBetween Funny Socks Seller Ltd., 42 Cotton Lane, Suite 5, 10115 Berlin, Germany (the “Customer”), and Funny IT Solutions GmbH, 8 Pixelplatz, 60311 Frankfurt am Main, Germany (the “Supplier”).\nThis SOW is governed by the MSA FSS-FIT-MSA-2026-014 and describes the implementation phase for Funny Socks Seller Ltd..",
+    "source": "05_SOW_Implementation_FSS-FIT-SOW-IMP-2026-003.docx",
+    "title": "1. Background",
+    "headings": [],
+    "chunk_index": 0
+  },
+  {
+    "text": "The Customer requires a unified online shop for socks and accessories, with product catalogue, customer accounts, checkout, payment processing, inventory visibility and warehouse fulfilment integration.",
+    "source": "05_SOW_Implementation_FSS-FIT-SOW-IMP-2026-003.docx",
+    "title": "1. Background",
+    "headings": [
+      "1. Background"
+    ],
+    "chunk_index": 1
+  },
+  {
+    "text": "Configure the commerce platform; migrate up to 12,000 active SKUs; integrate one payment gateway and one warehouse management system; establish staging and production environments; train administrators; and complete go-live.",
+    "source": "05_SOW_Implementation_FSS-FIT-SOW-IMP-2026-003.docx",
+    "title": "1. Background",
+    "headings": [
+      "2. Objectives"
+    ],
+    "chunk_index": 2
+  },
+  {
+    "text": "Project management, discovery workshops, solution design, storefront configuration, product and customer data migration, payment integration, warehouse API integration, system testing, user acceptance testing, production deployment and two weeks of hypercare.",
+    "source": "05_SOW_Implementation_FSS-FIT-SOW-IMP-2026-003.docx",
+    "title": "1. Background",
+    "headings": [
+      "3. Scope of services"
+    ],
+    "chunk_index": 3
+  },
+  {
+    "text": "The Supplier shall provide the deliverables listed in the table below. Deliverables are subject to acceptance under clause 5.",
+    "source": "05_SOW_Implementation_FSS-FIT-SOW-IMP-2026-003.docx",
+    "title": "1. Background",
+    "headings": [
+      "4. Deliverables"
+    ],
+    "chunk_index": 4
+  },
+  {
+    "text": "D1, **Deliverable** = Solution blueprint. D1, **Acceptance criteria** = Architecture, interfaces, data flows and security design approved. D1, **Target** = 15 Jan 2027. D2, **Deliverable** = Configured storefront. D2, **Acceptance criteria** = Desktop/mobile storefront supports agreed catalogue and checkout journeys. D2, **Target** = 15 Feb 2027. D3, **Deliverable** = Catalogue migration. D3, **Acceptance criteria** = At least 99.5% of in-scope SKU records migrated without critical data errors. D3, **Target** = 1 Mar 2027. D4, **Deliverable** = Payment integration. D4, **Acceptance criteria** = Authorisation, capture, refund and failure paths pass test cases. D4, **Target** = 10 Mar 2027. D5, **Deliverable** = Warehouse integration. D5, **Acceptance criteria** = Order, cancellation and shipment status events exchanged successfully. D5, **Target** = 17 Mar 2027. D6, **Deliverable** = Production release. D6, **Acceptance criteria** = Go-live checklist completed; no open Severity 1 defects. D6, **Target** = 1 Apr 2027. D7, **Deliverable** = Training and handover. D7, **Acceptance criteria** = Admin guide, runbook and two training sessions delivered. D7, **Target** = 7 Apr 2027",
+    "source": "05_SOW_Implementation_FSS-FIT-SOW-IMP-2026-003.docx",
+    "title": "1. Background",
+    "headings": [
+      "4.1 Deliverables and acceptance criteria"
+    ],
+    "chunk_index": 5
+  },
+  {
+    "text": "The Customer has ten business days to test a deliverable. A rejection must identify the failed criterion and reproducible evidence. The Supplier has up to ten business days to correct a material defect and resubmit. Minor defects may be recorded in a jointly agreed remediation plan.",
+    "source": "05_SOW_Implementation_FSS-FIT-SOW-IMP-2026-003.docx",
+    "title": "1. Background",
+    "headings": [
+      "5. Acceptance testing"
+    ],
+    "chunk_index": 6
+  },
+  {
+    "text": "Weekly delivery meeting; fortnightly steering committee; RAID log maintained by the Supplier. Customer decisions are due within five business days. A delay caused by missing Customer input may move the milestone dates.",
+    "source": "05_SOW_Implementation_FSS-FIT-SOW-IMP-2026-003.docx",
+    "title": "1. Background",
+    "headings": [
+      "6. Project governance"
+    ],
+    "chunk_index": 7
+  },
+  {
+    "text": "Project start, **Fee (EUR)** = 24,000. Project start, **Invoice trigger** = SOW signature. Blueprint approval, **Fee (EUR)** = 18,000. Blueprint approval, **Invoice trigger** = Acceptance of D1. Integration test completion, **Fee (EUR)** = 27,000. Integration test completion, **Invoice trigger** = Acceptance of D4 and D5. Production go-live, **Fee (EUR)** = 21,000. Production go-live, **Invoice trigger** = Acceptance of D6. Total fixed implementation fee, **Fee (EUR)** = 90,000. Total fixed implementation fee, **Invoice trigger** = ",
+    "source": "05_SOW_Implementation_FSS-FIT-SOW-IMP-2026-003.docx",
+    "title": "1. Background",
+    "headings": [
+      "7. Fees and payment milestones"
+    ],
+    "chunk_index": 8
+  },
+  {
+    "text": "The Customer supplies product data in the agreed CSV schema, provides payment gateway and warehouse credentials, and owns third-party vendor contracts. Content photography, copywriting, ERP replacement and custom mobile applications are excluded.",
+    "source": "05_SOW_Implementation_FSS-FIT-SOW-IMP-2026-003.docx",
+    "title": "1. Background",
+    "headings": [
+      "7. Fees and payment milestones",
+      "8. Assumptions and exclusions"
+    ],
+    "chunk_index": 9
+  },
+  {
+    "text": "Discovery, **Start** = 5 Jan 2027. Discovery, **Finish** = 15 Jan 2027. Discovery, **Dependency** = Customer workshops. Configuration, **Start** = 18 Jan 2027. Configuration, **Finish** = 15 Feb 2027. Configuration, **Dependency** = Blueprint approval. Migration and integrations, **Start** = 16 Feb 2027. Migration and integrations, **Finish** = 17 Mar 2027. Migration and integrations, **Dependency** = API credentials and clean data. UAT and launch readiness, **Start** = 18 Mar 2027. UAT and launch readiness, **Finish** = 31 Mar 2027. UAT and launch readiness, **Dependency** = Customer testers. Go-live and hypercare, **Start** = 1 Apr 2027. Go-live and hypercare, **Finish** = 14 Apr 2027. Go-live and hypercare, **Dependency** = Go-live approval",
+    "source": "05_SOW_Implementation_FSS-FIT-SOW-IMP-2026-003.docx",
+    "title": "1. Background",
+    "headings": [
+      "Appendix A — Project plan"
+    ],
+    "chunk_index": 10
+  },
+  {
+    "text": "- Appoint a product owner and technical lead.\n- Provide SKU, pricing, stock and customer data in agreed formats.\n- Obtain payment gateway and warehouse system access.\n- Review deliverables and provide consolidated feedback within five business days.\n- Approve production launch and customer communications.",
+    "source": "05_SOW_Implementation_FSS-FIT-SOW-IMP-2026-003.docx",
+    "title": "1. Background",
+    "headings": [
+      "Appendix B — Customer obligations"
+    ],
+    "chunk_index": 11
+  }
+]

@@ -1,0 +1,110 @@
+[
+  {
+    "text": "Document reference: FSS-FIT-SOW-OPS-2027-001",
+    "source": "06_SOW_Operations_and_Support_FSS-FIT-SOW-OPS-2027-001.pdf",
+    "title": "STATEMENT OF WORK 02 - OPERATIONS & SUPPORT",
+    "headings": [
+      "STATEMENT OF WORK 02 - OPERATIONS & SUPPORT"
+    ],
+    "chunk_index": 0
+  },
+  {
+    "text": "Between Funny Socks Seller Ltd. (42 Cotton Lane, Suite 5, 10115 Berlin, Germany) and Funny IT Solutions GmbH (8 Pixelplatz, 60311 Frankfurt am Main, Germany).",
+    "source": "06_SOW_Operations_and_Support_FSS-FIT-SOW-OPS-2027-001.pdf",
+    "title": "STATEMENT OF WORK 02 - OPERATIONS & SUPPORT",
+    "headings": [
+      "SYNTHETIC TRAINING DOCUMENT - ALL ENTITIES AND DETAILS ARE FICTIONAL"
+    ],
+    "chunk_index": 1
+  },
+  {
+    "text": "The Supplier shall operate, monitor, maintain and support the production commerce platform, including storefront, order management, catalogue services, integrations and managed cloud infrastructure.",
+    "source": "06_SOW_Operations_and_Support_FSS-FIT-SOW-OPS-2027-001.pdf",
+    "title": "STATEMENT OF WORK 02 - OPERATIONS & SUPPORT",
+    "headings": [
+      "1. Service description"
+    ],
+    "chunk_index": 2
+  },
+  {
+    "text": "Standard support is available Monday to Friday, 08:00-18:00 Central European Time, excluding German public holidays. Critical incident coverage is 24x7. Incidents are logged through the HelpHub customer portal or the emergency telephone bridge.",
+    "source": "06_SOW_Operations_and_Support_FSS-FIT-SOW-OPS-2027-001.pdf",
+    "title": "STATEMENT OF WORK 02 - OPERATIONS & SUPPORT",
+    "headings": [
+      "2. Service hours and support channels"
+    ],
+    "chunk_index": 3
+  },
+  {
+    "text": "P1 Critical, Description = Storefront unavailable or checkout unavailable for most customers. P1 Critical, Initial response = 30 minutes, 24x7. P1 Critical, Target workaround / restoration = 4 hours. P2 High, Description = Major feature degraded; workaround limited. P2 High, Initial response = 1 hour, 24x7. P2 High, Target workaround / restoration = 8 business hours. P3 Medium, Description = Non-critical function impaired; workaround exists. P3 Medium, Initial response = 4 business hours. P3 Medium, Target workaround / restoration = 3 business days. P4 Low, Description = Question, cosmetic issue or minor request. P4 Low, Initial response = 1 business day. P4 Low, Target workaround / restoration = 10 business days",
+    "source": "06_SOW_Operations_and_Support_FSS-FIT-SOW-OPS-2027-001.pdf",
+    "title": "STATEMENT OF WORK 02 - OPERATIONS & SUPPORT",
+    "headings": [
+      "3. Incident severity and response targets"
+    ],
+    "chunk_index": 4
+  },
+  {
+    "text": "Monthly production availability target is 99.8%, measured as available minutes divided by total minutes in the calendar month, excluding approved maintenance and events outside Supplier control. If availability falls below 99.8% but is at least 99.0%, the Customer receives a 5% service credit; below 99.0%, a 10% credit. Credits are capped at 15% of the monthly platform fee.",
+    "source": "06_SOW_Operations_and_Support_FSS-FIT-SOW-OPS-2027-001.pdf",
+    "title": "STATEMENT OF WORK 02 - OPERATIONS & SUPPORT",
+    "headings": [
+      "4. Availability and service credits"
+    ],
+    "chunk_index": 5
+  },
+  {
+    "text": "Planned maintenance shall be notified at least five business days in advance and normally take place Sundays between 01:00 and 05:00 CET. Emergency security maintenance may be performed with shorter notice. Production changes require documented testing, rollback plan and Customer approval except emergency security fixes.",
+    "source": "06_SOW_Operations_and_Support_FSS-FIT-SOW-OPS-2027-001.pdf",
+    "title": "STATEMENT OF WORK 02 - OPERATIONS & SUPPORT",
+    "headings": [
+      "5. Maintenance and change management"
+    ],
+    "chunk_index": 6
+  },
+  {
+    "text": "Daily full backups and hourly transaction-log backups shall be retained for 35 days. Target RPO is 4 hours and target RTO is 8 hours. A restore test shall be performed quarterly and a disaster recovery exercise annually.",
+    "source": "06_SOW_Operations_and_Support_FSS-FIT-SOW-OPS-2027-001.pdf",
+    "title": "STATEMENT OF WORK 02 - OPERATIONS & SUPPORT",
+    "headings": [
+      "6. Backup and disaster recovery"
+    ],
+    "chunk_index": 7
+  },
+  {
+    "text": "- Critical vulnerabilities: mitigation within 72 hours; permanent remediation within 10 calendar days.\n- High vulnerabilities: remediation within 30 calendar days.\n- Security logs retained for 180 days.\n- Supplier notifies Customer of a suspected material security incident within 4 hours of confirmation.\n- Privileged access reviewed quarterly.",
+    "source": "06_SOW_Operations_and_Support_FSS-FIT-SOW-OPS-2027-001.pdf",
+    "title": "STATEMENT OF WORK 02 - OPERATIONS & SUPPORT",
+    "headings": [
+      "7. Security operations"
+    ],
+    "chunk_index": 8
+  },
+  {
+    "text": "The Supplier provides a monthly service report covering availability, incident volumes, response performance, changes, backup status, vulnerabilities and planned maintenance. A monthly service review is held with both service managers.",
+    "source": "06_SOW_Operations_and_Support_FSS-FIT-SOW-OPS-2027-001.pdf",
+    "title": "STATEMENT OF WORK 02 - OPERATIONS & SUPPORT",
+    "headings": [
+      "8. Reporting and governance"
+    ],
+    "chunk_index": 9
+  },
+  {
+    "text": "Managed platform operations, Monthly fee (EUR) = 6,400. Managed platform operations, Notes = Includes monitoring and routine maintenance. Application support, Monthly fee (EUR) = 2,100. Application support, Notes = Includes incident handling and minor fixes. Total monthly fee, Monthly fee (EUR) = 8,500. Total monthly fee, Notes = Billed monthly in advance",
+    "source": "06_SOW_Operations_and_Support_FSS-FIT-SOW-OPS-2027-001.pdf",
+    "title": "STATEMENT OF WORK 02 - OPERATIONS & SUPPORT",
+    "headings": [
+      "9. Fees"
+    ],
+    "chunk_index": 10
+  },
+  {
+    "text": "This SOW starts on 1 April 2027 and continues for 12 months, renewing for successive 12-month periods unless terminated under the MSA FSS-FIT-MSA-2026-014. Service commencement depends on completion and acceptance of Implementation SOW FSS-FIT-SOW-IMP-2026-003.",
+    "source": "06_SOW_Operations_and_Support_FSS-FIT-SOW-OPS-2027-001.pdf",
+    "title": "STATEMENT OF WORK 02 - OPERATIONS & SUPPORT",
+    "headings": [
+      "10. Term and dependencies"
+    ],
+    "chunk_index": 11
+  }
+]

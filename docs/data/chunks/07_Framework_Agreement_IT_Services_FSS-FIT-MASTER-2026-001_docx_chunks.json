@@ -1,0 +1,126 @@
+[
+  {
+    "text": "**FRAMEWORK AGREEMENT FOR IT SERVICES**\n**Document reference: FSS-FIT-MASTER-2026-001**  \n\nSYNTHETIC TRAINING DOCUMENT — ALL ENTITIES AND DETAILS ARE FICTIONAL\nBetween Funny Socks Seller Ltd., 42 Cotton Lane, Suite 5, 10115 Berlin, Germany (the “Customer”), and Funny IT Solutions GmbH, 8 Pixelplatz, 60311 Frankfurt am Main, Germany (the “Supplier”).\nThis framework establishes general terms for technology services supplied by Funny IT Solutions GmbH to Funny Socks Seller Ltd.. It is intended to coexist with the more specific MSA FSS-FIT-MSA-2026-014; where both apply to the same Services, the MSA prevails.",
+    "source": "07_Framework_Agreement_IT_Services_FSS-FIT-MASTER-2026-001.docx",
+    "title": "1. Framework purpose",
+    "headings": [],
+    "chunk_index": 0
+  },
+  {
+    "text": "The Supplier may provide software development, cloud operations, integration, technical consulting, data engineering and support services under individual work orders.",
+    "source": "07_Framework_Agreement_IT_Services_FSS-FIT-MASTER-2026-001.docx",
+    "title": "1. Framework purpose",
+    "headings": [
+      "1. Framework purpose"
+    ],
+    "chunk_index": 1
+  },
+  {
+    "text": "Each work order shall identify the requesting entity, scope, deliverables, personnel, location, timetable, fees, expenses and acceptance procedure. No work order is binding until signed by authorised representatives.",
+    "source": "07_Framework_Agreement_IT_Services_FSS-FIT-MASTER-2026-001.docx",
+    "title": "1. Framework purpose",
+    "headings": [
+      "2. Work orders"
+    ],
+    "chunk_index": 2
+  },
+  {
+    "text": "The Supplier remains responsible for its personnel and shall ensure they have appropriate skills. Key personnel may not be replaced without prior notice, except where employment or availability circumstances require urgent replacement.",
+    "source": "07_Framework_Agreement_IT_Services_FSS-FIT-MASTER-2026-001.docx",
+    "title": "1. Framework purpose",
+    "headings": [
+      "3. Personnel and replacement"
+    ],
+    "chunk_index": 3
+  },
+  {
+    "text": "Services may be performed remotely. On-site work requires prior approval and compliance with the Customer’s reasonable security and workplace policies.",
+    "source": "07_Framework_Agreement_IT_Services_FSS-FIT-MASTER-2026-001.docx",
+    "title": "1. Framework purpose",
+    "headings": [
+      "4. Working practices"
+    ],
+    "chunk_index": 4
+  },
+  {
+    "text": "Time-and-materials work shall be supported by monthly timesheets. Travel and accommodation expenses require advance written approval and original receipts.",
+    "source": "07_Framework_Agreement_IT_Services_FSS-FIT-MASTER-2026-001.docx",
+    "title": "1. Framework purpose",
+    "headings": [
+      "5. Timesheets and expenses"
+    ],
+    "chunk_index": 5
+  },
+  {
+    "text": "Upon payment of the relevant fees, bespoke deliverables created specifically for the Customer are assigned to the Customer to the extent permitted by law. Supplier background technology, reusable libraries and know-how remain Supplier property, with a licence sufficient for the Customer to use the deliverables.",
+    "source": "07_Framework_Agreement_IT_Services_FSS-FIT-MASTER-2026-001.docx",
+    "title": "1. Framework purpose",
+    "headings": [
+      "6. Deliverable ownership"
+    ],
+    "chunk_index": 6
+  },
+  {
+    "text": "Each Party shall protect confidential information and use it only for the purpose of the engagement. The obligation survives for five years after the relevant work order ends.",
+    "source": "07_Framework_Agreement_IT_Services_FSS-FIT-MASTER-2026-001.docx",
+    "title": "1. Framework purpose",
+    "headings": [
+      "7. Confidentiality"
+    ],
+    "chunk_index": 7
+  },
+  {
+    "text": "Supplier personnel shall use approved devices, MFA and encrypted connections. Personal data processing requires a separate DPA or equivalent processing schedule. Customer data shall not be copied to personal storage or public AI services.",
+    "source": "07_Framework_Agreement_IT_Services_FSS-FIT-MASTER-2026-001.docx",
+    "title": "1. Framework purpose",
+    "headings": [
+      "8. Security and data protection"
+    ],
+    "chunk_index": 8
+  },
+  {
+    "text": "During an active work order and for six months thereafter, neither Party shall knowingly solicit for employment the other Party’s personnel who were materially involved in the Services, except through general recruitment campaigns.",
+    "source": "07_Framework_Agreement_IT_Services_FSS-FIT-MASTER-2026-001.docx",
+    "title": "1. Framework purpose",
+    "headings": [
+      "9. Non-solicitation"
+    ],
+    "chunk_index": 9
+  },
+  {
+    "text": "The Supplier shall maintain professional indemnity insurance of at least EUR 1,000,000 and commercial general liability insurance of at least EUR 2,000,000 per claim.",
+    "source": "07_Framework_Agreement_IT_Services_FSS-FIT-MASTER-2026-001.docx",
+    "title": "1. Framework purpose",
+    "headings": [
+      "10. Insurance"
+    ],
+    "chunk_index": 10
+  },
+  {
+    "text": "A work order may be terminated in accordance with its terms. Termination of one work order does not automatically terminate this Framework or another work order.",
+    "source": "07_Framework_Agreement_IT_Services_FSS-FIT-MASTER-2026-001.docx",
+    "title": "1. Framework purpose",
+    "headings": [
+      "11. Termination of work orders"
+    ],
+    "chunk_index": 11
+  },
+  {
+    "text": "This Framework is governed by German law. Courts in Berlin have exclusive jurisdiction.",
+    "source": "07_Framework_Agreement_IT_Services_FSS-FIT-MASTER-2026-001.docx",
+    "title": "1. Framework purpose",
+    "headings": [
+      "12. Governing law"
+    ],
+    "chunk_index": 12
+  },
+  {
+    "text": "Solution Architect, **Daily rate (EUR)** = 920. Senior Software Engineer, **Daily rate (EUR)** = 760. Data Engineer, **Daily rate (EUR)** = 790. DevOps Engineer, **Daily rate (EUR)** = 780. QA Engineer, **Daily rate (EUR)** = 610. Project Manager, **Daily rate (EUR)** = 680\nSigned by the Parties:  \nFunny Socks Seller Ltd. ____________________  \nFunny IT Solutions GmbH ____________________",
+    "source": "07_Framework_Agreement_IT_Services_FSS-FIT-MASTER-2026-001.docx",
+    "title": "1. Framework purpose",
+    "headings": [
+      "Schedule 1 — Rate card"
+    ],
+    "chunk_index": 13
+  }
+]

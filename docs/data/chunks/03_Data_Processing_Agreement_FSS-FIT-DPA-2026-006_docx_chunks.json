@@ -1,0 +1,162 @@
+[
+  {
+    "text": "**DATA PROCESSING AGREEMENT**\n**Document reference: FSS-FIT-DPA-2026-006**  \n\nSYNTHETIC TRAINING DOCUMENT — ALL ENTITIES AND DETAILS ARE FICTIONAL\nBetween Funny Socks Seller Ltd., 42 Cotton Lane, Suite 5, 10115 Berlin, Germany (the “Customer”), and Funny IT Solutions GmbH, 8 Pixelplatz, 60311 Frankfurt am Main, Germany (the “Supplier”).\nThis Data Processing Agreement (“DPA”) forms part of the Master Services Agreement FSS-FIT-MSA-2026-014 between Funny Socks Seller Ltd. (Controller) and Funny IT Solutions GmbH (Processor).",
+    "source": "03_Data_Processing_Agreement_FSS-FIT-DPA-2026-006.docx",
+    "title": "1. Subject matter and duration",
+    "headings": [],
+    "chunk_index": 0
+  },
+  {
+    "text": "The Processor hosts and supports the Customer’s online storefront, order management, customer support portal and related analytics. Processing begins when production data is first made available and continues for the term of the MSA, plus the limited return/deletion period in clause 12.",
+    "source": "03_Data_Processing_Agreement_FSS-FIT-DPA-2026-006.docx",
+    "title": "1. Subject matter and duration",
+    "headings": [
+      "1. Subject matter and duration"
+    ],
+    "chunk_index": 1
+  },
+  {
+    "text": "Processing is required to provide hosting, transaction processing, order fulfilment integration, customer account management, technical support, fraud monitoring and service analytics.",
+    "source": "03_Data_Processing_Agreement_FSS-FIT-DPA-2026-006.docx",
+    "title": "1. Subject matter and duration",
+    "headings": [
+      "2. Nature and purpose"
+    ],
+    "chunk_index": 2
+  },
+  {
+    "text": "Retail customers, website visitors, Customer employees, supplier contacts and delivery recipients.",
+    "source": "03_Data_Processing_Agreement_FSS-FIT-DPA-2026-006.docx",
+    "title": "1. Subject matter and duration",
+    "headings": [
+      "3. Categories of data subjects"
+    ],
+    "chunk_index": 3
+  },
+  {
+    "text": "Names, email addresses, delivery addresses, account identifiers, order history, product selections, payment transaction references (no full card numbers), support messages, IP addresses, device identifiers and access logs. Special-category data is not intentionally requested.",
+    "source": "03_Data_Processing_Agreement_FSS-FIT-DPA-2026-006.docx",
+    "title": "1. Subject matter and duration",
+    "headings": [
+      "4. Categories of personal data"
+    ],
+    "chunk_index": 4
+  },
+  {
+    "text": "The Processor shall process personal data only on documented instructions from the Controller, including instructions concerning international transfers. If an instruction infringes applicable law, the Processor shall inform the Controller unless prohibited.",
+    "source": "03_Data_Processing_Agreement_FSS-FIT-DPA-2026-006.docx",
+    "title": "1. Subject matter and duration",
+    "headings": [
+      "5. Processing instructions"
+    ],
+    "chunk_index": 5
+  },
+  {
+    "text": "The Processor shall ensure that authorised personnel are bound by confidentiality, receive data protection training and access data only on a need-to-know basis.",
+    "source": "03_Data_Processing_Agreement_FSS-FIT-DPA-2026-006.docx",
+    "title": "1. Subject matter and duration",
+    "headings": [
+      "6. Confidentiality and personnel"
+    ],
+    "chunk_index": 6
+  },
+  {
+    "text": "The Processor shall implement encryption in transit (TLS 1.2 or higher), encryption at rest, multi-factor authentication for privileged access, least-privilege access, centralised logging, vulnerability management, secure development practices, backups and tested incident response.",
+    "source": "03_Data_Processing_Agreement_FSS-FIT-DPA-2026-006.docx",
+    "title": "1. Subject matter and duration",
+    "headings": [
+      "7. Security measures"
+    ],
+    "chunk_index": 7
+  },
+  {
+    "text": "The Controller grants general authorisation for the sub-processors listed in Appendix 2. The Processor shall give 30 days’ notice of intended changes and allow the Controller to object on reasonable data protection grounds.",
+    "source": "03_Data_Processing_Agreement_FSS-FIT-DPA-2026-006.docx",
+    "title": "1. Subject matter and duration",
+    "headings": [
+      "8. Sub-processors"
+    ],
+    "chunk_index": 8
+  },
+  {
+    "text": "Taking into account the nature of processing, the Processor shall assist the Controller with requests for access, rectification, erasure, restriction, portability and objection.",
+    "source": "03_Data_Processing_Agreement_FSS-FIT-DPA-2026-006.docx",
+    "title": "1. Subject matter and duration",
+    "headings": [
+      "9. Data subject rights"
+    ],
+    "chunk_index": 9
+  },
+  {
+    "text": "The Processor shall notify the Controller without undue delay and in any event within 36 hours after becoming aware of a personal data breach, providing available details and updates.",
+    "source": "03_Data_Processing_Agreement_FSS-FIT-DPA-2026-006.docx",
+    "title": "1. Subject matter and duration",
+    "headings": [
+      "10. Personal data breaches"
+    ],
+    "chunk_index": 10
+  },
+  {
+    "text": "Primary hosting is located in Frankfurt, Germany. Support access from outside the EEA is not permitted unless separately approved in writing and covered by a valid transfer mechanism.",
+    "source": "03_Data_Processing_Agreement_FSS-FIT-DPA-2026-006.docx",
+    "title": "1. Subject matter and duration",
+    "headings": [
+      "11. International transfers"
+    ],
+    "chunk_index": 11
+  },
+  {
+    "text": "Within 30 days after termination, the Processor shall export Customer Data in a commonly used format and delete remaining copies within 60 days, except where retention is required by law. Backups shall expire through the normal rotation cycle, not exceeding 90 days.",
+    "source": "03_Data_Processing_Agreement_FSS-FIT-DPA-2026-006.docx",
+    "title": "1. Subject matter and duration",
+    "headings": [
+      "12. Return and deletion"
+    ],
+    "chunk_index": 12
+  },
+  {
+    "text": "The Processor shall make available information reasonably necessary to demonstrate compliance and permit one audit per year on 20 business days’ notice, subject to confidentiality and security safeguards.",
+    "source": "03_Data_Processing_Agreement_FSS-FIT-DPA-2026-006.docx",
+    "title": "1. Subject matter and duration",
+    "headings": [
+      "13. Audits and assistance"
+    ],
+    "chunk_index": 13
+  },
+  {
+    "text": "Liability is governed by the MSA, except that the DPA-specific cap for data protection claims is EUR 600,000 per contract year. If this DPA conflicts with the MSA on personal data processing, this DPA prevails.",
+    "source": "03_Data_Processing_Agreement_FSS-FIT-DPA-2026-006.docx",
+    "title": "1. Subject matter and duration",
+    "headings": [
+      "14. Liability and precedence"
+    ],
+    "chunk_index": 14
+  },
+  {
+    "text": "Controller, **Description** = Funny Socks Seller Ltd.. Processor, **Description** = Funny IT Solutions GmbH. Processing location, **Description** = Frankfurt am Main, Germany. Retention, **Description** = Active account term + 60 days; backups up to 90 days. Frequency, **Description** = Continuous; event-driven API calls and daily reporting. Purpose, **Description** = Storefront operation, order fulfilment, support and security monitoring",
+    "source": "03_Data_Processing_Agreement_FSS-FIT-DPA-2026-006.docx",
+    "title": "1. Subject matter and duration",
+    "headings": [
+      "Appendix 1 — Processing details"
+    ],
+    "chunk_index": 15
+  },
+  {
+    "text": "Cloudy Basket Hosting GmbH, **Location** = Frankfurt, Germany. Cloudy Basket Hosting GmbH, **Purpose** = Cloud infrastructure and encrypted backups. MailSprout Systems Ltd., **Location** = Dublin, Ireland. MailSprout Systems Ltd., **Purpose** = Transactional email delivery. MetricMarmot Analytics GmbH, **Location** = Munich, Germany. MetricMarmot Analytics GmbH, **Purpose** = Aggregated service analytics",
+    "source": "03_Data_Processing_Agreement_FSS-FIT-DPA-2026-006.docx",
+    "title": "1. Subject matter and duration",
+    "headings": [
+      "Appendix 2 — Approved sub-processors"
+    ],
+    "chunk_index": 16
+  },
+  {
+    "text": "- Annual risk assessment and documented security policies.\n- MFA for administrators; quarterly privileged-access review.\n- Critical vulnerabilities remediated within 7 days; high vulnerabilities within 30 days.\n- Daily encrypted backups; quarterly restore tests.\n- Centralised security logs retained for 180 days.\n- Annual penetration test by an independent provider.\n- Security awareness training at onboarding and annually.\nSigned for Funny Socks Seller Ltd. ____________________    Signed for Funny IT Solutions GmbH ____________________",
+    "source": "03_Data_Processing_Agreement_FSS-FIT-DPA-2026-006.docx",
+    "title": "1. Subject matter and duration",
+    "headings": [
+      "Appendix 3 — Technical and organisational measures"
+    ],
+    "chunk_index": 17
+  }
+]

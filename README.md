@@ -1,51 +1,86 @@
 # Multi-Agent RAG for RFP Automation
 
-An experimental system for processing Requests for Proposals (RFPs). It will extract requirements from RFP documents, find relevant evidence in a knowledge base of historical contracts, and draft traceable responses.
+An experimental system for processing Requests for Proposals (RFPs). It extracts requirements from RFP documents, finds relevant evidence in a knowledge base of historical contracts, and drafts traceable responses.
 
-The project is being built incrementally. The first milestone is document ingestion and retrieval; the full multi-agent workflow comes later.
+The project is built incrementally. The first milestone — document ingestion and chunking — is complete. Vector storage and retrieval come next.
 
 ## Project goals
 
 - Parse PDF, DOCX, and XLSX documents into structured data.
-- Build a searchable knowledge base from synthetic historical contracts.
+- Build a searchable knowledge base from historical contracts.
 - Retrieve relevant evidence using metadata filters and hybrid search (vector search plus BM25).
 - Preserve references from retrieved evidence to its source document.
 - Measure retrieval quality before expanding the system with answer generation and agent orchestration.
 
-## Planned components
+## Components
 
-1. **Document ingestion** — parse documents, create structured contract summaries and metadata, and retain source references.
-2. **Knowledge retrieval** — combine metadata filtering, vector search, BM25, and later reranking.
-3. **RFP processing** — extract and classify requirements into structured data.
-4. **Response generation** — draft evidence-based answers, identify gaps, assign confidence, and populate templates.
-5. **Multi-agent workflow** — coordinate the parser, retrieval, and response-generation components.
+1. **Document ingestion** — parse PDF, DOCX, and XLSX files via Docling into a unified structure. Done.
+2. **Chunking** — split documents into chunks using `HybridChunker`, preserving section hierarchy and metadata. Done.
+3. **Knowledge retrieval** — combine metadata filtering, vector search, BM25, and later reranking.
+4. **RFP processing** — extract and classify requirements into structured data.
+5. **Response generation** — draft evidence-based answers, identify gaps, assign confidence, and populate templates.
+6. **Multi-agent workflow** — coordinate the parser, retrieval, and response-generation components.
 
-## Initial technology choices
+## Technology
 
-- Python
-- Docling for document parsing
-- PostgreSQL with pgvector for storage and vector search
-- Ollama for running local language and embedding models without a hosted API
-- FastAPI for a later service interface
-- LangGraph for orchestration when the individual components are ready
+- Python 3.13
+- Docling — document parsing (PDF, DOCX, XLSX)
+- PostgreSQL with pgvector — storage and vector search
+- Ollama — local language and embedding models
+- FastAPI — service interface (planned)
+- LangGraph — orchestration (planned)
 
-These are starting choices and may change as experiments reveal practical constraints.
+## Project structure
+
+```
+docs/
+  contracts/        source documents (PDF, DOCX, XLSX)
+  data/
+    chunks/         chunked documents as JSON (one file per source document)
+    private/        local-only data, not committed to git
+src/
+  rag_docs_search/
+    config.py       paths and environment settings
+    ingestion/
+      readers.py    document parsing via Docling
+      chunking.py   HybridChunker with metadata extraction
+      pipeline.py   orchestrates read → chunk → save
+```
+
+## Setup
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -e .
+pip install docling
+```
+
+Set `ENV=dev` in `.env` to save chunks to `docs/data/chunks/` (committed).
+Set `ENV=private` to save to `docs/data/private/chunks/` (local only).
+
+## Running ingestion
+
+```bash
+python src/rag_docs_search/ingestion/pipeline.py
+```
+
+Reads all documents from `docs/contracts/`, chunks them, and saves JSON to `docs/data/chunks/`.
 
 ## Cost constraint
 
-The project is designed to run without paid APIs or hosted database services. Models should run locally, and the license for each selected model must be checked before use. Local inference still uses the computer's storage and processing capacity.
+The project runs without paid APIs or hosted services. Models run locally via Ollama. Local inference uses the machine's storage and processing capacity.
 
 ## Development roadmap
 
-- [ ] Set up the Python environment and dependencies.
-- [ ] Create a small synthetic contract collection with source documents and metadata.
-- [ ] Implement document ingestion and inspect the extracted structure.
-- [ ] Add PostgreSQL storage and vector search.
-- [ ] Add BM25 and evaluate hybrid retrieval against a small query set.
+- [x] Set up Python environment and dependencies.
+- [x] Create synthetic contract collection (PDF, DOCX, XLSX).
+- [x] Implement document ingestion with Docling.
+- [x] Implement chunking with HybridChunker and metadata.
+- [x] Save chunks as JSON with source traceability.
+- [ ] Add PostgreSQL storage and vector search with pgvector.
+- [ ] Generate embeddings with a local model via Ollama.
+- [ ] Add BM25 and evaluate hybrid retrieval.
 - [ ] Add reranking and compare retrieval results.
 - [ ] Parse RFP requirements and generate traceable draft responses.
-- [ ] Orchestrate the components with LangGraph and expose the workflow through FastAPI.
-
-## Project notes
-
-TBD
+- [ ] Orchestrate components with LangGraph and expose via FastAPI.
