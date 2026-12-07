@@ -10,4 +10,5 @@ db-migrate:
 	$(PYTHON) -m rag_docs_search.storage.migrate
 
 pipeline:
-	$(PYTHON) -m rag_docs_search.ingestion.pipeline
+	$(PYTHON) -m rag_docs_search.pipeline
+

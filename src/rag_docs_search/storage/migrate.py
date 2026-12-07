@@ -23,6 +23,23 @@ CREATE INDEX IF NOT EXISTS chunks_embedding_idx
 ON chunks USING hnsw (embedding vector_cosine_ops);
 """
 
+CREATE_CHUNKS_MXBAI_TABLE = """
+CREATE TABLE IF NOT EXISTS chunks_mxbai (
+    id          SERIAL PRIMARY KEY,
+    source      TEXT NOT NULL,
+    title       TEXT,
+    headings    TEXT[],
+    chunk_index INT NOT NULL,
+    text        TEXT NOT NULL,
+    embedding   VECTOR(1024)
+);
+"""
+
+CREATE_INDEX_MXBAI = """
+CREATE INDEX IF NOT EXISTS chunks_mxbai_embedding_idx
+ON chunks_mxbai USING hnsw (embedding vector_cosine_ops);
+"""
+
 
 def run():
     conn = psycopg2.connect(POSTGRES_URL)
@@ -31,10 +48,12 @@ def run():
             with conn.cursor() as cur:
                 log.info("Creating vector extension...")
                 cur.execute(CREATE_EXTENSION)
-                log.info("Creating chunks table...")
+                log.info("Creating chunks table (nomic)...")
                 cur.execute(CREATE_CHUNKS_TABLE)
-                log.info("Creating HNSW index...")
                 cur.execute(CREATE_INDEX)
+                log.info("Creating chunks_mxbai table...")
+                cur.execute(CREATE_CHUNKS_MXBAI_TABLE)
+                cur.execute(CREATE_INDEX_MXBAI)
         log.info("Migration complete.")
     finally:
         conn.close()
