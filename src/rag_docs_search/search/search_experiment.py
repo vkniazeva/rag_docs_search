@@ -24,6 +24,10 @@ def search(query: str, model: str, table, top_k=2):
 
 if __name__ == "__main__":
     query = "export Customer Data commonly used format delete remaining copies termination"
+    
+    # 1 "in case of termination what are the actions of Processor?"
+    # 2 "Processor termination data export deletion Customer Data"
+    # 3 "export Customer Data commonly used format delete remaining copies termination"
 
     print("\n=== nomic-embed-text ===")
     for r in search(query, "nomic-embed-text", "chunks"):

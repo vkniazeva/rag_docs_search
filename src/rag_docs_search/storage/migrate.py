@@ -23,6 +23,22 @@ CREATE INDEX IF NOT EXISTS chunks_embedding_idx
 ON chunks USING hnsw (embedding vector_cosine_ops);
 """
 
+# add BM25 column to chunks table
+ALTER_CHUNK_FTS_VECTOR = """
+    ALTER TABLE chunks ADD COLUMN IF NOT EXISTS fts_vector TSVECTOR;
+    """
+
+# update table to populate fts_vector column with text data
+UPDATE_CHUNK_FTS_VECTOR = """
+    UPDATE chunks SET fts_vector = to_tsvector('english', text);
+    """
+
+# create index on fts_vector column
+CREATE_CHUNK_FTS_INDEX = """
+    CREATE INDEX IF NOT EXISTS chunks_fts_idx ON chunks USING GIN (fts_vector);
+    """
+
+
 CREATE_CHUNKS_MXBAI_TABLE = """
 CREATE TABLE IF NOT EXISTS chunks_mxbai (
     id          SERIAL PRIMARY KEY,
@@ -51,6 +67,9 @@ def run():
                 log.info("Creating chunks table (nomic)...")
                 cur.execute(CREATE_CHUNKS_TABLE)
                 cur.execute(CREATE_INDEX)
+                cur.execute(ALTER_CHUNK_FTS_VECTOR)
+                cur.execute(UPDATE_CHUNK_FTS_VECTOR)
+                cur.execute(CREATE_CHUNK_FTS_INDEX)
                 log.info("Creating chunks_mxbai table...")
                 cur.execute(CREATE_CHUNKS_MXBAI_TABLE)
                 cur.execute(CREATE_INDEX_MXBAI)
