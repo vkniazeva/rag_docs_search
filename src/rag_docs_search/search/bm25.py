@@ -7,7 +7,7 @@ def search_bm25(query: str, top_k=5) -> list[dict]:
     
     cursor.execute(
         """
-        SELECT text, source, ts_rank(fts_vector, plainto_tsquery('english', %s)) AS score
+        SELECT text, source, title, headings, ts_rank(fts_vector, plainto_tsquery('english', %s)) AS score
         FROM chunks
         WHERE fts_vector @@ plainto_tsquery('english', %s)  
         ORDER BY score DESC
@@ -20,7 +20,9 @@ def search_bm25(query: str, top_k=5) -> list[dict]:
         rows_to_dicts.append({
             "text": row[0],
             "source": row[1],
-            "score": float(row[2])
+            "title": row[2],
+            "headings": row[3],
+            "score": float(row[4])
         })
     cursor.close()
     conn.close()
