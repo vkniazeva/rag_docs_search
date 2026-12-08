@@ -2,7 +2,7 @@ from rag_docs_search.storage.embeddings import get_embedding
 from rag_docs_search.storage.db import get_connection
 
 
-def search(query: str, model: str, top_k=2):
+def search_vector(query: str, model: str, top_k=2):
     vector = get_embedding(query, model)
     conn = get_connection()
     cursor = conn.cursor()
