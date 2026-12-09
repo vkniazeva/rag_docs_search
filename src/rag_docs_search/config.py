@@ -18,3 +18,5 @@ POSTGRES_URL = (
     f"{os.getenv('POSTGRES_PORT', '5432')}/"
     f"{os.getenv('POSTGRES_DB')}"
 )
+
+EMBEDDING_MODEL = "nomic-embed-text"
