@@ -1,6 +1,8 @@
 from rag_docs_search.storage.embeddings import get_embedding
 from rag_docs_search.storage.db import get_connection
 from rag_docs_search.config import EMBEDDING_MODEL
+from psycopg2 import sql
+from rag_docs_search.config import DB_TABLE
 
 
 def search_vector(query: str, top_k=2):
@@ -8,12 +10,15 @@ def search_vector(query: str, top_k=2):
     conn = get_connection()
     cursor = conn.cursor()
 
-    cursor.execute("""
-      SELECT id, text, source, title, headings, chunk_index,  embedding <=> %s::vector AS distance
-      FROM chunks
-      ORDER BY distance
-      LIMIT %s
-  """, (str(vector), top_k))
+    cursor.execute(
+      sql.SQL("""
+          SELECT id, text, source, title, headings, chunk_index, embedding <=> %s::vector AS distance
+          FROM {}
+          ORDER BY distance
+          LIMIT %s
+      """).format(sql.Identifier(DB_TABLE)),
+      (str(vector), top_k)
+  )
 
     results = cursor.fetchall()
     results_to_dicts = []

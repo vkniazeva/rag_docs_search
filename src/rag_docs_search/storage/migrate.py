@@ -37,6 +37,17 @@ UPDATE_CHUNK_FTS_VECTOR = """
 CREATE_CHUNK_FTS_INDEX = """
     CREATE INDEX IF NOT EXISTS chunks_fts_idx ON chunks USING GIN (fts_vector);
     """
+    
+RENAME_CHUNKS_TABLE = """
+      ALTER TABLE IF EXISTS chunks RENAME TO chunks_experiment;
+  """
+  
+RENAME_CHUNKS_EMBEDDING_IDX = """
+      ALTER INDEX IF EXISTS chunks_embedding_idx RENAME TO chunks_experiment_embedding_idx;
+""" 
+RENAME_CHUNKS_FTS_IDX = """
+      ALTER INDEX IF EXISTS chunks_fts_idx RENAME TO chunks_experiment_fts_idx;
+"""
 
 
 CREATE_CHUNKS_MXBAI_TABLE = """
@@ -62,6 +73,9 @@ def run():
     try:
         with conn:
             with conn.cursor() as cur:
+                cur.execute(RENAME_CHUNKS_TABLE)
+                cur.execute(RENAME_CHUNKS_EMBEDDING_IDX)
+                cur.execute(RENAME_CHUNKS_FTS_IDX)
                 log.info("Creating vector extension...")
                 cur.execute(CREATE_EXTENSION)
                 log.info("Creating chunks table (nomic)...")

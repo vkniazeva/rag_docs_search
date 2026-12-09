@@ -12,3 +12,6 @@ db-migrate:
 pipeline:
 	$(PYTHON) -m rag_docs_search.pipeline
 
+private-pipeline:
+	ENV=private $(PYTHON) -m rag_docs_search.pipeline
+

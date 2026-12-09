@@ -14,8 +14,8 @@ MODEL = "nomic-embed-text" # mxbai-embed-large / nomic-embed-text
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(asctime)s  %(message)s", datefmt="%H:%M:%S")
-    # documents = read_all(CONTRACTS_DIR)
-    # chunks = chunk_all(documents)
-    # save_all_chunks(chunks, CHUNKS_DIR)
+    documents = read_all(CONTRACTS_DIR)
+    chunks = chunk_all(documents)
+    save_all_chunks(chunks, CHUNKS_DIR)
     all_chunks = embed_chunks(MODEL)
     save_chunks(all_chunks) # optional TABLE (to uncomment)
