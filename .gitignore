@@ -1,5 +1,6 @@
 docs/internal/
 docs/data/private/
+docs/contracts/private/
 
 .venv/
 .env
