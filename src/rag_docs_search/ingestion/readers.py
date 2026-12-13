@@ -1,5 +1,6 @@
 import logging
 import time
+from multiprocessing import Process, Queue
 from pathlib import Path
 from docling.document_converter import DocumentConverter
 from docling.datamodel.base_models import InputFormat
@@ -7,7 +8,7 @@ from docling.datamodel.document import DoclingDocument
 from docling.datamodel.pipeline_options import PdfPipelineOptions
 from docling.document_converter import PdfFormatOption
 
-from rag_docs_search.config import CONTRACTS_DIR
+from rag_docs_search.config import CONTRACTS_DIR, PARSE_TIMEOUT
 
 log = logging.getLogger(__name__)
 
@@ -22,6 +23,33 @@ def _build_converter() -> DocumentConverter:
     return DocumentConverter(
         format_options={InputFormat.PDF: PdfFormatOption(pipeline_options=pdf_options)}
     )
+
+
+def _parse_worker(file_path: str, queue: Queue) -> None:
+    try:
+        doc = _build_converter().convert(Path(file_path)).document
+        queue.put(("ok", doc))
+    except Exception as e:
+        queue.put(("error", str(e)))
+
+
+def read_document_with_timeout(file_path: str | Path) -> DoclingDocument | None:
+    file_path = Path(file_path)
+    queue = Queue()
+    p = Process(target=_parse_worker, args=(str(file_path), queue))
+    p.start()
+    p.join(PARSE_TIMEOUT)
+
+    if p.is_alive():
+        p.terminate()
+        p.join()
+        log.warning(f"Timeout ({PARSE_TIMEOUT}s): {file_path.name}")
+        return None
+
+    status, result = queue.get()
+    if status == "ok":
+        return result
+    raise Exception(result)
 
 
 def read_document(file_path: str | Path) -> DoclingDocument:

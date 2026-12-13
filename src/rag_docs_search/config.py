@@ -12,6 +12,12 @@ CONTRACTS_DIR = ROOT_DIR / ("docs/contracts/private" if _private else "docs/cont
 CHUNKS_DIR = ROOT_DIR / ("docs/data/private/chunks" if _private else "docs/data/chunks")
 DB_TABLE = "chunks" if _private else "chunks_experiment"
 
+PIPELINE_LIMIT = int(os.getenv("PIPELINE_LIMIT", 60))
+PIPELINE_BATCH_SIZE = int(os.getenv("PIPELINE_BATCH_SIZE", 10))
+PARSE_TIMEOUT = int(os.getenv("PARSE_TIMEOUT", 45))
+
+
+
 POSTGRES_URL = (
     f"postgresql://{os.getenv('POSTGRES_USER')}:"
     f"{os.getenv('POSTGRES_PASSWORD')}@"

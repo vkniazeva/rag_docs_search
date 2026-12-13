@@ -25,11 +25,8 @@ def get_embedding(text: str, model: str) -> list[float]:
     response = requests.post(OLLAMA_URL, json=request_data)
     return response.json()["embeddings"][0]
 
-def embed_chunks(model: str) -> list[dict]:
-    
-    all_chunks = _load_chunks()
-    
-    for i, chunk in enumerate(all_chunks, 1):
-        chunk["embedding"] = get_embedding(chunk["text"], model)
-        log.info(f"[{i}/{len(all_chunks)}] {chunk['source']} chunk{chunk['chunk_index']}")
-    return all_chunks    
+def embed_chunks(chunks: list[dict], model: str) -> list[dict]:
+      for i, chunk in enumerate(chunks, 1):
+          chunk["embedding"] = get_embedding(chunk["text"], model)
+          log.info(f"[{i}/{len(chunks)}] {chunk['source']} chunk{chunk['chunk_index']}")
+      return chunks  

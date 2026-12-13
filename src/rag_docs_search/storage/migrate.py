@@ -38,17 +38,6 @@ CREATE_CHUNK_FTS_INDEX = """
     CREATE INDEX IF NOT EXISTS chunks_fts_idx ON chunks USING GIN (fts_vector);
     """
     
-RENAME_CHUNKS_TABLE = """
-      ALTER TABLE IF EXISTS chunks RENAME TO chunks_experiment;
-  """
-  
-RENAME_CHUNKS_EMBEDDING_IDX = """
-      ALTER INDEX IF EXISTS chunks_embedding_idx RENAME TO chunks_experiment_embedding_idx;
-""" 
-RENAME_CHUNKS_FTS_IDX = """
-      ALTER INDEX IF EXISTS chunks_fts_idx RENAME TO chunks_experiment_fts_idx;
-"""
-
 
 CREATE_CHUNKS_MXBAI_TABLE = """
 CREATE TABLE IF NOT EXISTS chunks_mxbai (
@@ -67,20 +56,32 @@ CREATE INDEX IF NOT EXISTS chunks_mxbai_embedding_idx
 ON chunks_mxbai USING hnsw (embedding vector_cosine_ops);
 """
 
+CREATE_PIPELINE_TABLE = """ 
+    CREATE TABLE IF NOT EXISTS pipeline_status (
+        id SERIAL PRIMARY KEY,
+        file_path TEXT NOT NULL UNIQUE,
+        doc_name TEXT NOT NULL,
+        status TEXT NOT NULL, -- e.g., 'pending', 'in_progress', 'completed', 'failed',
+        error TEXT,
+        updated_at TIMESTAMP DEFAULT now()
+        );"""
+
+CREATE_PIPELINE_INDEX = """ 
+    CREATE INDEX IF NOT EXISTS pipeline_status_status_idx ON pipeline_status (status);
+    """
 
 def run():
     conn = psycopg2.connect(POSTGRES_URL)
     try:
         with conn:
             with conn.cursor() as cur:
-                cur.execute(RENAME_CHUNKS_TABLE)
-                cur.execute(RENAME_CHUNKS_EMBEDDING_IDX)
-                cur.execute(RENAME_CHUNKS_FTS_IDX)
                 log.info("Creating vector extension...")
                 cur.execute(CREATE_EXTENSION)
                 log.info("Creating chunks table (nomic)...")
                 cur.execute(CREATE_CHUNKS_TABLE)
                 cur.execute(CREATE_INDEX)
+                cur.execute(CREATE_PIPELINE_TABLE)
+                cur.execute(CREATE_PIPELINE_INDEX)
                 cur.execute(ALTER_CHUNK_FTS_VECTOR)
                 cur.execute(UPDATE_CHUNK_FTS_VECTOR)
                 cur.execute(CREATE_CHUNK_FTS_INDEX)
