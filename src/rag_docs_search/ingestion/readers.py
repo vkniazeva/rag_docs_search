@@ -1,6 +1,6 @@
 import logging
+import signal
 import time
-from multiprocessing import Process, Queue
 from pathlib import Path
 from docling.document_converter import DocumentConverter
 from docling.datamodel.base_models import InputFormat
@@ -17,46 +17,43 @@ for _noisy in ("docling", "docling_core", "docling_ibm_models", "httpx", "huggin
 
 SUPPORTED_FORMATS = {".pdf", ".docx", ".xlsx"}
 
-
-def _build_converter() -> DocumentConverter:
-    pdf_options = PdfPipelineOptions(do_table_structure=True)
-    return DocumentConverter(
-        format_options={InputFormat.PDF: PdfFormatOption(pipeline_options=pdf_options)}
-    )
+_converter: DocumentConverter | None = None
 
 
-def _parse_worker(file_path: str, queue: Queue) -> None:
-    try:
-        doc = _build_converter().convert(Path(file_path)).document
-        queue.put(("ok", doc))
-    except Exception as e:
-        queue.put(("error", str(e)))
+def _get_converter() -> DocumentConverter:
+    global _converter
+    if _converter is None:
+        pdf_options = PdfPipelineOptions(do_table_structure=True)
+        _converter = DocumentConverter(
+            format_options={InputFormat.PDF: PdfFormatOption(pipeline_options=pdf_options)}
+        )
+    return _converter
+
+
+def _timeout_handler(signum, frame):
+    raise TimeoutError()
 
 
 def read_document_with_timeout(file_path: str | Path) -> DoclingDocument | None:
     file_path = Path(file_path)
-    queue = Queue()
-    p = Process(target=_parse_worker, args=(str(file_path), queue))
-    p.start()
-    p.join(PARSE_TIMEOUT)
-
-    if p.is_alive():
-        p.terminate()
-        p.join()
+    signal.signal(signal.SIGALRM, _timeout_handler)
+    signal.alarm(PARSE_TIMEOUT)
+    try:
+        doc = read_document(file_path)
+        signal.alarm(0)
+        return doc
+    except TimeoutError:
         log.warning(f"Timeout ({PARSE_TIMEOUT}s): {file_path.name}")
         return None
-
-    status, result = queue.get()
-    if status == "ok":
-        return result
-    raise Exception(result)
+    finally:
+        signal.alarm(0)
 
 
 def read_document(file_path: str | Path) -> DoclingDocument:
     file_path = Path(file_path)
     log.info(f"[{file_path.suffix.upper()[1:]}] Converting: {file_path.name}")
     t0 = time.time()
-    result = _build_converter().convert(file_path)
+    result = _get_converter().convert(file_path)
     log.info(f"[{file_path.suffix.upper()[1:]}] Done in {time.time() - t0:.1f}s")
     return result.document
 

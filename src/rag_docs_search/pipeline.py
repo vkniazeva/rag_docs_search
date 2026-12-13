@@ -34,7 +34,7 @@ if __name__ == "__main__":
     
     #batch processing
     reset_in_progress()
-    reset_in_scan_queue()
+    # reset_in_scan_queue()
     while True:
         batch = get_pending_batch(PIPELINE_BATCH_SIZE)
         if not batch:
@@ -54,9 +54,12 @@ if __name__ == "__main__":
                 save_chunks(chunks)
                 set_status(file_path, PipelineStatus.DONE)
             except Exception as e:
-                set_status(file_path, PipelineStatus.FAILED, error=str(e))
-                log.error(f"Failed: {file_path} — {e}")   
-        
+                if "ocr" in str(e).lower() or "timeout" in str(e).lower():
+                    set_status(file_path, PipelineStatus.SCAN_QUEUE)
+                else:
+                    set_status(file_path, PipelineStatus.FAILED, error=str(e))
+                log.error(f"Failed: {file_path} — {e}")  
+                    
         
         elapsed = time.time() - batch_start
         stats = get_stats()
