@@ -2,9 +2,9 @@ import os
 from pathlib import Path
 from dotenv import load_dotenv
 
-load_dotenv()
-
 ROOT_DIR = Path(__file__).resolve().parent.parent.parent
+
+load_dotenv(ROOT_DIR / ".env")
 
 _private = os.getenv("ENV") == "private"
 
@@ -12,7 +12,7 @@ CONTRACTS_DIR = ROOT_DIR / ("docs/contracts/private" if _private else "docs/cont
 CHUNKS_DIR = ROOT_DIR / ("docs/data/private/chunks" if _private else "docs/data/chunks")
 DB_TABLE = "chunks" if _private else "chunks_experiment"
 
-PIPELINE_LIMIT = int(os.getenv("PIPELINE_LIMIT", 100))
+PIPELINE_LIMIT = int(os.getenv("PIPELINE_LIMIT", 150))
 PIPELINE_BATCH_SIZE = int(os.getenv("PIPELINE_BATCH_SIZE", 10))
 PARSE_TIMEOUT = int(os.getenv("PARSE_TIMEOUT", 45))
 
