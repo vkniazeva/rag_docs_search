@@ -1,6 +1,7 @@
 docs/internal/
 docs/data/private/
 docs/contracts/private/
+src/rag_docs_search/search/experiments/private
 
 .venv/
 .env

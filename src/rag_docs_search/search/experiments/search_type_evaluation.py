@@ -5,32 +5,34 @@ import csv
 from sklearn.metrics import ndcg_score
 import numpy as np
 
-def evaluate(search_fn,  top_k=10) -> dict[str, str]:
-    path = "src/rag_docs_search/search/experiments/rag_retrieval_evaluation_dataset.csv"
+def evaluate(search_fn, path: str, top_k=5) -> dict[str, str]:
     with open(path, "r") as f:
         lines = csv.DictReader(f, delimiter=";")
         recalls, precisions, mrrs, ndcgs = [], [], [], []
         for row in lines:
-            retrieved_ids = [int(r["id"]) for r in search_fn(row["question"], top_k)] 
-            relevant_ids = ast.literal_eval(row["relevant_ids"])
-            recall = len(set(retrieved_ids) & set(relevant_ids)) / len(relevant_ids)
+            results = search_fn(row["question"], top_k)
+            retrieved_sources = [r["source"] for r in results]
+            relevant_sources = set(ast.literal_eval(row["document_chunk_map"]).keys())
+
+            hits = [1 if s in relevant_sources else 0 for s in retrieved_sources]
+
+            recall = 1.0 if any(hits) else 0.0
             recalls.append(recall)
-            
-            precision = len(set(relevant_ids) & set(retrieved_ids)) / top_k
+
+            precision = sum(hits) / top_k
             precisions.append(precision)
-           
+
             mrr = 0
-            for i, rid in enumerate(retrieved_ids, start=1):
-                if rid in relevant_ids:
+            for i, h in enumerate(hits, start=1):
+                if h:
                     mrr = 1 / i
-                    break 
-            mrrs.append(mrr) 
-            
-            y_true = [1 if rid in relevant_ids else 0 for rid in retrieved_ids]
+                    break
+            mrrs.append(mrr)
+
             y_score = list(range(top_k, 0, -1))
-            ndcg = ndcg_score([y_true], [y_score])
+            ndcg = ndcg_score([hits], [y_score]) if any(hits) else 0.0
             ndcgs.append(ndcg)
-            
+
             print(row['question'])
             print(f"recall: {recall:.2f} | precision: {precision:.2f} | mrr: {mrr:.2f} | ndcg: {ndcg:.2f}\n")
 
@@ -44,10 +46,13 @@ def evaluate(search_fn,  top_k=10) -> dict[str, str]:
         return result
         
 if __name__ == "__main__":
+    private_path = "src/rag_docs_search/search/experiments/private/rag_retrieval_evaluation_combined_120_questions.csv"
+    # path = "src/rag_docs_search/search/experiments/rag_retrieval_evaluation_dataset.csv"
     
-        print(50*"=", "VECTOR SEARCH EVALUATION RESULTS", 50*"=")
-        evaluate(search_vector)      
-        
-        print(50*"=", "HYBRID SEARCH EVALUATION RESULTS", 50*"=")
-        evaluate(search_hybrid)       
+
+    print(50*"=", "VECTOR SEARCH EVALUATION RESULTS", 50*"=")
+    evaluate(search_vector, path=private_path)
+
+    print(50*"=", "HYBRID SEARCH EVALUATION RESULTS", 50*"=")
+    evaluate(search_hybrid, path=private_path)
             

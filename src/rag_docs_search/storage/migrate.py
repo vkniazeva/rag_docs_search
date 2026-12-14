@@ -32,6 +32,7 @@ ALTER_CHUNK_FTS_VECTOR = """
 UPDATE_CHUNK_FTS_VECTOR = """
     UPDATE chunks SET fts_vector = to_tsvector('english', text);
     """
+    # Tried simple config: UPDATE chunks SET fts_vector = to_tsvector('simple', text)
 
 # create index on fts_vector column
 CREATE_CHUNK_FTS_INDEX = """
