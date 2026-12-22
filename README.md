@@ -2,7 +2,32 @@
 
 An experimental system for processing Requests for Proposals (RFPs). It extracts requirements from RFP documents, finds relevant evidence in a knowledge base of historical contracts, and drafts traceable responses.
 
-The project is built incrementally. Document ingestion, chunking, vector search, BM25, and hybrid retrieval are complete. Currently ingesting a real contract corpus (~1677 documents).
+The project is built incrementally. Document ingestion, chunking, vector search, BM25, hybrid retrieval, and retrieval evaluation on real data are complete. Hybrid search (recall=0.98) significantly outperforms pure vector search (recall=0.91) on the real corpus.
+
+## Architecture
+
+### Document ingestion pipeline
+
+```mermaid
+flowchart LR
+    A[PDF / DOCX / XLSX] -->|Docling| B[Parsed document]
+    B -->|HybridChunker| C[Chunks + metadata\nsource, title, headings]
+    C -->|Ollama\nnomic-embed-text| D[Embeddings 768d]
+    C --> E[fts_vector\nto_tsvector simple]
+    D --> F[(PostgreSQL\npgvector)]
+    E --> F
+```
+
+### Retrieval pipeline
+
+```mermaid
+flowchart LR
+    Q[Query] --> V[Vector search\ncosine distance]
+    Q --> B[BM25\nts_rank / tsvector]
+    V -->|ranked list| R[RRF\nReciprocal Rank Fusion]
+    B -->|ranked list| R
+    R --> T[Top-k chunks\n+ source references]
+```
 
 ## Project goals
 
@@ -115,18 +140,27 @@ Two local embedding models were compared via Ollama on the synthetic corpus (8 d
 
 `nomic-embed-text` was selected. Document-style fragments (text that sounds like it belongs in the contract) produced the best results for both models.
 
-## Retrieval evaluation (synthetic corpus)
+## Retrieval evaluation
 
-Evaluation on 10 semantic questions + 3 keyword queries, top-k=10:
+### Synthetic corpus (8 documents, 116 chunks, 13 questions, top-k=10)
 
 | Method | Recall | Precision | MRR | nDCG |
 |---|---|---|---|---|
 | Vector | 0.88 | 0.21 | 0.72 | 0.78 |
 | Hybrid (RRF) | 0.88 | 0.21 | 0.72 | 0.78 |
 
-Hybrid showed no improvement on the synthetic corpus — small size and semantic queries mean vector already finds correct chunks, BM25 confirms the same results. Improvement expected on real corpus with exact identifiers and document numbers.
+No difference on small corpus with semantic queries — vector already retrieves the correct chunks, BM25 confirms the same results.
 
-Known limitation: exact document number search (e.g. `FSS-FIT-LOI-2026-009`) works poorly — tsvector splits identifiers into tokens, vector treats them as noise.
+### Real corpus (5484 chunks, 120 questions, multi-source ground truth, top-k=10)
+
+| Method | Recall | Precision | MRR | nDCG |
+|---|---|---|---|---|
+| Vector | 0.91 | 0.74 | 0.86 | 0.87 |
+| Hybrid (RRF) | **0.98** | **0.80** | **0.96** | **0.95** |
+
+Hybrid wins clearly. BM25 is essential on the real corpus: vector misses exact document identifiers (e.g. `MSA-22-00010` → recall=0.00), BM25 recovers them (recall=1.00). The combination covers both semantic and keyword-based retrieval.
+
+Evaluation uses source-level matching — the corpus contains multiple draft versions of the same documents, so a hit on any version counts as a correct retrieval.
 
 ## Batch pipeline
 
@@ -158,7 +192,7 @@ The project runs without paid APIs or hosted services. Models run locally via Ol
 - [x] Implement hybrid search via RRF.
 - [x] Evaluate retrieval quality on synthetic corpus.
 - [x] Build batch pipeline with state tracking for real corpus ingestion.
-- [ ] Finish ingesting real corpus and evaluate hybrid vs vector.
+- [x] Ingest real corpus and evaluate hybrid vs vector — hybrid wins (recall 0.98 vs 0.91).
 - [ ] Add reranking and compare retrieval results.
 - [ ] Parse RFP requirements and generate traceable draft responses.
 - [ ] Orchestrate components with LangGraph and expose via FastAPI.

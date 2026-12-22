@@ -4,15 +4,15 @@ from rag_docs_search.config import DB_TABLE
 
 
 def search_bm25(query: str, top_k=5) -> list[dict]:
+    query = query.replace("/", " ")
     conn = get_connection()
     cursor = conn.cursor()
     
     cursor.execute(
         sql.SQL("""
-                SELECT id, text, source, title, headings, ts_rank(fts_vector, plainto_tsquery('english', %s)) AS score
+                SELECT id, text, source, title, headings, ts_rank(fts_vector, plainto_tsquery('simple', %s)) AS score
                 FROM {}
-                WHERE fts_vector @@ plainto_tsquery('english', %s)
-                -- Tried simple config (preserves numbers/identifiers): recall 0.83→0.87, hybrid MRR unchanged vs vector
+                WHERE fts_vector @@ plainto_tsquery('simple', %s)
                 ORDER BY score DESC
                 LIMIT %s
             """).format(sql.Identifier(DB_TABLE)),
